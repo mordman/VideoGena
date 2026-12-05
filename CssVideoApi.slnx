@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CssVideoApi.Application/CssVideoApi.Application.csproj" />
+    <Project Path="src/CssVideoApi.Client/CssVideoApi.Client.csproj" />
+    <Project Path="src/CssVideoApi.Domain/CssVideoApi.Domain.csproj" />
+    <Project Path="src/CssVideoApi.Host/CssVideoApi.Host.csproj" />
+    <Project Path="src/CssVideoApi.Infrastructure/CssVideoApi.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CssVideoApi.Api.Tests/CssVideoApi.Api.Tests.csproj" />
+    <Project Path="tests/CssVideoApi.Application.Tests/CssVideoApi.Application.Tests.csproj" />
+    <Project Path="tests/CssVideoApi.Client.Tests/CssVideoApi.Client.Tests.csproj" />
+    <Project Path="tests/CssVideoApi.Domain.Tests/CssVideoApi.Domain.Tests.csproj" />
+    <Project Path="tests/CssVideoApi.Infrastructure.Tests/CssVideoApi.Infrastructure.Tests.csproj" />
+  </Folder>
+</Solution>

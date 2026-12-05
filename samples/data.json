@@ -1,0 +1,12 @@
+{
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "duration": 6,
+  "background": "#111111",
+  "scenes": [
+    { "text": "Привет",  "start": 0, "end": 2, "animation": "fadeIn" },
+    { "text": "Как дела", "start": 2, "end": 4, "animation": "slideIn" },
+    { "text": "Пока",    "start": 4, "end": 6, "animation": "fadeOut" }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "width": 640,
+  "height": 640,
+  "fps": 25,
+  "duration": 3,
+  "background": "#111111",
+  "scenes": [
+    { "text": "Быстрый GIF", "start": 0, "end": 3, "animation": "zoomIn", "color": "#fbbf24", "fontSize": 72 }
+  ]
+}

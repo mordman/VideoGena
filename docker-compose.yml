@@ -1,0 +1,21 @@
+services:
+  css-video-api:
+    build: .
+    image: css-video-api:latest
+    container_name: css-video-api
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      # ?wait=true: сколько секунд ждать готовности видео.
+      Render__SyncWaitTimeoutSeconds: "180"
+      # Параллельных воркеров рендера (по умолчанию 1 — последовательно, как timecut).
+      Render__WorkerCount: "1"
+      # Вместимость очереди задач (переполнение → HTTP 503).
+      Render__QueueCapacity: "100"
+    volumes:
+      - videos-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  videos-data:

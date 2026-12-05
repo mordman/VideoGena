@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: linear-gradient(180deg, #020617 0%, #1e1b4b 100%);
+    color: #f8fafc; font-family: 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif; }
+  .scene { position: relative; height: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; }
+
+  .title { font-size: 76px; font-weight: 700; opacity: 0; animation: reveal .9s ease .3s forwards; }
+  .year { font-size: 130px; font-weight: 800; color: #fbbf24; opacity: 0;
+    animation: pop .8s cubic-bezier(.22,1.36,.36,1) 1.2s forwards; }
+  .to { font-size: 28px; color: #e2e8f0; margin-bottom: 8px; opacity: 0; animation: reveal .8s ease .1s forwards; }
+  .from { font-size: 20px; color: #94a3b8; margin-top: 26px; opacity: 0; animation: reveal .9s ease 2.6s forwards; }
+
+  @keyframes reveal { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+
+  /* Снег: бесконечные анимации — generic-драйвер ставит их в фазу t автоматически. */
+  .snow { position: absolute; top: -40px; border-radius: 50%; background: #fff; opacity: .8; }
+  .s1 { left: 8%;  width: 10px; height: 10px; animation: fall 7s linear infinite; }
+  .s2 { left: 22%; width: 6px;  height: 6px;  animation: fall 9s linear 1s infinite; }
+  .s3 { left: 35%; width: 12px; height: 12px; animation: fall 8s linear .5s infinite; }
+  .s4 { left: 52%; width: 7px;  height: 7px;  animation: fall 10s linear 2s infinite; }
+  .s5 { left: 66%; width: 11px; height: 11px; animation: fall 7.5s linear 1.4s infinite; }
+  .s6 { left: 79%; width: 8px;  height: 8px;  animation: fall 9.5s linear .8s infinite; }
+  .s7 { left: 90%; width: 6px;  height: 6px;  animation: fall 8.5s linear 2.6s infinite; }
+  @keyframes fall { from { transform: translateY(-40px); } to { transform: translateY(820px); } }
+
+  /* Фейерверки: короткие конечные анимации с задержками. */
+  .firework { position: absolute; width: 8px; height: 8px; border-radius: 50%; opacity: 0; }
+  .fw1 { left: 18%; top: 30%; background: #f472b6; animation: burst 1s ease-out 1.6s forwards; }
+  .fw2 { left: 74%; top: 24%; background: #38bdf8; animation: burst 1s ease-out 2.2s forwards; }
+  .fw3 { left: 48%; top: 16%; background: #fbbf24; animation: burst 1s ease-out 3s forwards; }
+  .fw4 { left: 86%; top: 44%; background: #4ade80; animation: burst 1s ease-out 3.6s forwards; }
+  .fw5 { left: 10%; top: 50%; background: #a78bfa; animation: burst 1s ease-out 4.1s forwards; }
+  @keyframes burst {
+    0%   { opacity: 0; transform: scale(.2); box-shadow: 0 0 0 0 currentColor; }
+    50%  { opacity: 1; }
+    100% { opacity: 0; transform: scale(3.2); box-shadow: 0 0 60px 24px currentColor; }
+  }
+</style>
+</head>
+<body>
+  <div class="scene">
+    <div class="snow s1"></div><div class="snow s2"></div><div class="snow s3"></div>
+    <div class="snow s4"></div><div class="snow s5"></div><div class="snow s6"></div><div class="snow s7"></div>
+
+    <div class="firework fw1"></div><div class="firework fw2"></div><div class="firework fw3"></div>
+    <div class="firework fw4"></div><div class="firework fw5"></div>
+
+    <div class="to">{{to}}</div>
+    <div class="title">С Новым {{year}} годом!</div>
+    <div class="year">{{year}}</div>
+    <div class="from">— {{from}}</div>
+  </div>
+</body>
+</html>

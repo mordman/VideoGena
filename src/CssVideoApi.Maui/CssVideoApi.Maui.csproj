@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Платформенные TFM по умолчанию; на Windows добавляется и windows.
+         IncludeWindowsTarget=true (для CI на Linux/macOS) оставляет только
+         windows-таргет — позволяет проверить компиляцию без android/ios workloads. -->
+    <TargetFrameworks Condition="'$(IncludeWindowsTarget)' != 'true' AND !$([MSBuild]::IsOSPlatform('windows'))">net10.0-android;net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
+    <TargetFrameworks Condition="'$(IncludeWindowsTarget)' != 'true' AND $([MSBuild]::IsOSPlatform('windows'))">net10.0-android;net10.0-ios;net10.0-maccatalyst;net10.0-windows10.0.19041.0</TargetFrameworks>
+    <TargetFrameworks Condition="'$(IncludeWindowsTarget)' == 'true'">net10.0-windows10.0.19041.0</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <RootNamespace>CssVideoApi.Maui</RootNamespace>
+    <ApplicationId>com.videogena.cssvideomaui</ApplicationId>
+    <ApplicationTitle>CSS Video API</ApplicationTitle>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>false</InvariantGlobalization>
+
+    <!-- Windows: распакованное приложение (без MSIX) — стабильнее собирается,
+         включая Linux CI; Visual Studio запускает его как обычный exe. -->
+    <WindowsPackageType Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">None</WindowsPackageType>
+    <RuntimeIdentifier Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">win-x64</RuntimeIdentifier>
+    <!-- Self-contained манифест WinAppSDK генерируется только на Windows:
+         на Linux CI он ломается отсутствующим msixcontent — нам достаточно компиляции. -->
+    <WindowsAppSDKSelfContained Condition="!$([MSBuild]::IsOSPlatform('windows'))">false</WindowsAppSDKSelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.130" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- GlobalPropertiesToRemove: RID windows-таргета не должен течь в
+         RID-агностичную клиентскую библиотеку (иначе restore падает с NETSDK1005). -->
+    <ProjectReference Include="..\CssVideoApi.Client\CssVideoApi.Client.csproj"
+                      GlobalPropertiesToRemove="RuntimeIdentifier;EnableWindowsTargeting" />
+  </ItemGroup>
+
+  <!-- Шаблоны-примеры из samples/templates зашиваются в приложение
+       как EmbeddedResource — доступны офлайн и на эмуляторе. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\samples\templates\*.html" Link="Templates\%(Filename)%(Extension)" LogicalName="Templates.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\samples\templates\*.data.json" Link="Templates\%(Filename)%(Extension)" LogicalName="Templates.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\samples\templates\*.mp3" Link="Templates\%(Filename)%(Extension)" LogicalName="Templates.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

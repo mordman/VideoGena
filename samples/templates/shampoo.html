@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; height: 100%; background: linear-gradient(160deg, #ecfeff 0%, #cffafe 55%, #a5f3fc 100%);
+    font-family: 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif; }
+  .stage { height: 100%; box-sizing: border-box; padding: 56px 72px; display: flex; gap: 64px; color: #164e63; }
+
+  .left { display: flex; flex-direction: column; justify-content: center; flex: 1; }
+  .brand { font-size: 22px; letter-spacing: .3em; text-transform: uppercase; color: #0891b2;
+    opacity: 0; animation: reveal .8s ease .2s forwards; }
+  h1 { font-size: 56px; margin: 12px 0 8px; color: #083344; opacity: 0;
+    animation: reveal .8s ease .5s forwards; }
+  .tagline { font-size: 24px; color: #155e75; opacity: 0; animation: reveal .8s ease .9s forwards; }
+
+  ul { margin-top: 30px; padding: 0; list-style: none; font-size: 22px; }
+  li { display: flex; align-items: center; gap: 12px; padding: 7px 0; opacity: 0; }
+  .check { width: 26px; height: 26px; border-radius: 50%; background: #0891b2; color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
+
+  .right { width: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  /* Флакон шампуня — чистый CSS. */
+  .bottle { position: relative; width: 190px; height: 300px; opacity: 0;
+    animation: float-in 1s cubic-bezier(.22,1.2,.36,1) .7s forwards; }
+  .cap { position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 84px; height: 46px; background: #083344; border-radius: 10px 10px 6px 6px; }
+  .neck { position: absolute; top: 44px; left: 50%; transform: translateX(-50%);
+    width: 60px; height: 26px; background: #155e75; }
+  .body { position: absolute; top: 66px; width: 190px; height: 226px;
+    background: linear-gradient(180deg, #f0fdff 0%, #22d3ee 60%, #0891b2 100%);
+    border-radius: 24px 24px 30px 30px; box-shadow: inset -18px 0 32px rgba(8,51,68,.25); }
+  .label { position: absolute; top: 120px; left: 50%; transform: translateX(-50%);
+    width: 132px; text-align: center; background: rgba(255,255,255,.85); border-radius: 10px;
+    padding: 10px 6px; color: #083344; }
+  .label b { display: block; font-size: 20px; }
+  .label span { font-size: 12px; color: #0e7490; }
+
+  .price { margin-top: 34px; background: #083344; color: #fbbf24; font-size: 34px; font-weight: 700;
+    padding: 12px 30px; border-radius: 40px; opacity: 0;
+    animation: pop .7s cubic-bezier(.22,1.4,.36,1) 2.8s forwards; }
+  .cta { margin-top: 18px; font-size: 18px; color: #0e7490; opacity: 0;
+    animation: reveal .8s ease 3.4s forwards; }
+
+  /* Пузырьки: бесконечные анимации — generic-драйвер ставит фазу по t. */
+  .bubble { position: absolute; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.95), rgba(165,243,252,.4));
+    border: 1px solid rgba(8,147,178,.35); }
+  .b1 { left: 66%; bottom: 30px;  width: 26px; height: 26px; animation: rise 6s linear infinite; }
+  .b2 { left: 84%; bottom: 40px;  width: 16px; height: 16px; animation: rise 7s linear 1.2s infinite; }
+  .b3 { left: 74%; bottom: 26px;  width: 34px; height: 34px; animation: rise 8s linear .6s infinite; }
+  .b4 { left: 92%; bottom: 48px;  width: 12px; height: 12px; animation: rise 6.5s linear 2s infinite; }
+  .b5 { left: 60%; bottom: 36px;  width: 20px; height: 20px; animation: rise 7.5s linear 3s infinite; }
+  @keyframes rise { from { transform: translateY(0); opacity: .9; } to { transform: translateY(-680px); opacity: .1; } }
+
+  @keyframes reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes float-in { from { opacity: 0; transform: translateY(60px) scale(.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="left">
+      <div class="brand">{{brand}}</div>
+      <h1>{{product}}</h1>
+      <div class="tagline">{{tagline}}</div>
+      <ul id="benefits"></ul>
+      <div class="cta">Звоните: {{phone}} · {{site}}</div>
+    </div>
+
+    <div class="right">
+      <div class="bottle">
+        <div class="cap"></div>
+        <div class="neck"></div>
+        <div class="body"></div>
+        <div class="label"><b>{{brand}}</b><span>{{volume}}</span></div>
+      </div>
+      <div class="price">{{price}}</div>
+    </div>
+
+    <div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div>
+    <div class="bubble b4"></div><div class="bubble b5"></div>
+  </div>
+
+<script>
+  // Список преимуществ строим из window.__data, статично; последовательное
+  // появление — CSS-анимация с задержкой по индексу (generic-драйвер поддерживает animation-delay).
+  var list = document.getElementById('benefits');
+  (window.__data.benefits || []).forEach(function (benefit, index) {
+    var li = document.createElement('li');
+    li.style.animation = 'reveal .7s ease ' + (1.3 + index * 0.55) + 's forwards';
+    li.innerHTML = '<span class="check">✓</span><span></span>';
+    li.lastElementChild.textContent = benefit;
+    list.appendChild(li);
+  });
+</script>
+</body>
+</html>

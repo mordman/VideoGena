@@ -1,0 +1,5 @@
+{
+  "title": "Привет, VideoGena!",
+  "subtitle": "Минимальный шаблон: {{placeholders}} подставляются из этого JSON",
+  "bgColor": "#1e293b"
+}

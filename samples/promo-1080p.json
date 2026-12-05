@@ -1,0 +1,35 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration": 8,
+  "background": "#0f172a",
+  "scenes": [
+    {
+      "text": "CSS VIDEO API",
+      "start": 0,
+      "end": 2.5,
+      "animation": "blurIn",
+      "color": "#38bdf8",
+      "fontSize": 140
+    },
+    {
+      "text": "видео из CSS-анимаций",
+      "start": 2.5,
+      "end": 5,
+      "animation": "slideUp",
+      "color": "#e2e8f0",
+      "fontSize": 96,
+      "background": "#1e293b"
+    },
+    {
+      "text": "запусти за 8 секунд",
+      "start": 5,
+      "end": 8,
+      "animation": "bounceIn",
+      "color": "#f8fafc",
+      "fontSize": 110,
+      "background": "#0f172a"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# артефакты сборки .NET
+bin/
+obj/
+*.user
+
+# локальные инструменты SDK и браузеры
+.tools/
+
+# рантайм-данные API
+data/
+e2e-server.log
+
+# IDE
+.vs/
+.vscode/
+.idea/
